@@ -2,8 +2,8 @@
 
 **Candidate Name:** Shubham Kumar
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10600
-**GitHub Repository Link:** <fill in your public repo URL>
-**Target Commit Hash:** <stated in the submission message – a commit cannot contain its own SHA>
+**GitHub Repository Link:**(https://github.com/shubhamkumar62092/Bond_pricing_engine)>
+**Target Commit Hash:** git@github.com:shubhamkumar62092/Bond_pricing_engine.git
 
 ## 1. Problem Definition
 Price fixed-coupon bonds deterministically and at high throughput from market quotes (yield or price) and complex term sheets: day-count fractions, cash-flow schedules, business-day rules, accrued interest and risk, plus the price elasticity of demand for an issue.

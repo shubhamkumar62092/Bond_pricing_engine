@@ -1,15 +1,4 @@
-"""Deterministic yield <-> price engine (street convention) in Decimal.
 
-Dirty price per 100 face, with ``w`` the fraction of the current coupon period
-remaining and ``v = 1/(1+y/f)``::
-
-    P = sum_k CF_k * v^(w+k)                       (k = 0 .. N-1, N > 1)
-    P = (R + c) / (1 + w*y/f)                      (N == 1, simple yield)
-    clean = P - accrued,  accrued = c_cur * (1 - w)
-
-``w = 1 - yf(start, settle) / yf(start, end)`` under the bond's day count, which
-reproduces the Excel/Bloomberg PRICE definition for 30/360 and ACT bases.
-"""
 from __future__ import annotations
 
 from bisect import bisect_right
@@ -52,7 +41,7 @@ def _locate(bond: Bond, settle: date) -> Tuple[int, List[Period]]:
 
 
 def _state(bond: Bond, settle: date):
-    """Return (flows, w, accrued, cur_period) for cash flows after ``settle``."""
+
     idx, periods = _locate(bond, settle)
     cur = periods[idx]
     ref_end = cur.end
@@ -67,7 +56,7 @@ def _state(bond: Bond, settle: date):
 
 
 def _pv(flows: List[Decimal], w: Decimal, y: Decimal, f: int, derivs: bool = True):
-    """Dirty price and first/second derivative wrt y. Caller holds CTX."""
+    
     fd = Decimal(f)
     if len(flows) == 1:
         d = _ONE + w * y / fd
@@ -121,7 +110,7 @@ def price_from_yield(bond: Bond, settle: date, ytm: Decimal) -> Tuple[Decimal, D
 
 
 def yield_from_price(bond: Bond, settle: date, clean: Decimal) -> Decimal:
-    """Safeguarded Newton: bracketed bisection fallback, price monotone in y."""
+
     _check(bond, settle)
     if clean <= 0:
         raise ValueError("price must be positive")

@@ -27,5 +27,3 @@ Requires Python >= 3.11 (tested on 3.13). `pip install -r requirements.txt` is o
 ```
 CLI: `python -m bondengine {demo,price,bench,gen}`; input format: see `data/sample_bonds.json`.
 
-## Layout
-`src/bondengine/` code · `tests/` pytest suite · `data/` seeded sample · `SUBMISSION.md` write-up.

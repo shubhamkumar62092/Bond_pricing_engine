@@ -1,4 +1,4 @@
-"""Seeded synthetic term-sheet generator (deterministic; used for samples, benchmarks, tests)."""
+
 from __future__ import annotations
 
 import random

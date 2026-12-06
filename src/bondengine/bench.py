@@ -1,4 +1,4 @@
-"""Benchmarks: per-call latency percentiles and batch throughput."""
+
 from __future__ import annotations
 
 import os

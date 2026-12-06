@@ -1,4 +1,4 @@
-"""Zero-curve pricing and z-spread (continuous compounding, log-linear DF)."""
+
 from __future__ import annotations
 
 from bisect import bisect_left
@@ -16,12 +16,6 @@ from decimal import localcontext
 
 @dataclass(frozen=True)
 class ZeroCurve:
-    """Continuously-compounded zero rates at ``tenors`` (years, ascending).
-
-    Interpolation is linear in ``r(t)*t`` (i.e. log-linear discount factors),
-    flat zero rate outside the node range. Arbitrage-free for any positive
-    forward rates implied by the inputs.
-    """
 
     tenors: Tuple[Decimal, ...]
     rates: Tuple[Decimal, ...]

@@ -1,4 +1,4 @@
-"""CLI:  python -m bondengine {demo,price,bench,gen}"""
+
 from __future__ import annotations
 
 import argparse

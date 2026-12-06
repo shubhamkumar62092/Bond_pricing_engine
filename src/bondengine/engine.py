@@ -1,9 +1,4 @@
-"""Batch engine: record -> result, ordered and deterministic.
 
-Each record is priced independently; failures are isolated to that record's
-``error`` field so a bad term sheet can never poison a batch. ``Pool.map``
-preserves input order, so output is byte-identical for any worker count.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -22,7 +17,7 @@ _PLACES = {"clean": 10, "dirty": 10, "accrued": 10, "ytm": 12, "macaulay": 8, "m
 
 
 def _fmt(x: Decimal, places: int) -> str:
-    """Fixed-point string, never scientific ('0E-10' for zero would break downstream parsers)."""
+
     return format(quantize(x, places), "f")
 
 

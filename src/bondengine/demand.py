@@ -1,8 +1,4 @@
-"""Price elasticity of demand from order-book / auction observations.
 
-Constant-elasticity demand  Q(P) = Q0 * (P/P0)^eps, eps < 0.
-eps is the OLS slope of ln Q on ln P, which is exact for that family.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass

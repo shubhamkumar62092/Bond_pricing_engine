@@ -1,8 +1,4 @@
-"""Date utilities, business-day calendar and day-count conventions.
 
-All fractions are returned as ``decimal.Decimal`` so the pricing core never
-touches binary floating point.
-"""
 from __future__ import annotations
 
 import calendar as _cal
@@ -11,9 +7,6 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import Iterable, Optional
 
-# --------------------------------------------------------------------------
-# Month arithmetic
-# --------------------------------------------------------------------------
 
 
 def is_month_end(d: date) -> bool:
@@ -33,9 +26,7 @@ def add_months(d: date, n: int, eom: bool = False) -> date:
     return date(y, m, last if eom else min(d.day, last))
 
 
-# --------------------------------------------------------------------------
-# Business-day calendar
-# --------------------------------------------------------------------------
+
 
 BDC_NAMES = ("unadjusted", "following", "modified_following", "preceding")
 
@@ -81,10 +72,6 @@ class Calendar:
 def make_calendar(holidays: Optional[Iterable[date]] = None) -> Calendar:
     return Calendar(frozenset(holidays or ()))
 
-
-# --------------------------------------------------------------------------
-# Day-count conventions
-# --------------------------------------------------------------------------
 
 DAY_COUNTS = ("ACT/360", "ACT/365F", "30/360US", "30E/360", "ACT/ACT_ISDA", "ACT/ACT_ICMA")
 

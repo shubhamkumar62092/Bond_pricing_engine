@@ -2,7 +2,7 @@
 
 **Candidate Name:** Shubham Kumar
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10600
-**GitHub Repository Link:**(https://github.com/shubhamkumar62092/Bond_pricing_engine)>
+**GitHub Repository Link:**(https://github.com/shubhamkumar62092/Bond_pricing_engine)
 **Target Commit Hash:** git@github.com:shubhamkumar62092/Bond_pricing_engine.git
 
 ## 1. Problem Definition
